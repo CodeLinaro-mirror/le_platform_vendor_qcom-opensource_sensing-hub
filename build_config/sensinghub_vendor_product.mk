@@ -1,0 +1,4 @@
+SENSING_HUB_PRODUCTS := libsensinghubapi
+SENSING_HUB_PRODUCTS += libsensinghubsession
+
+PRODUCT_PACKAGES += SENSING_HUB_PRODUCTS

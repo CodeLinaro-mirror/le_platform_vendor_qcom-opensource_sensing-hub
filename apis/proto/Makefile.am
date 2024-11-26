@@ -5,6 +5,10 @@
 
 AM_CPPFLAGS = -I./
 
+proto_list = $(shell find  $(srcdir)/ -name "*.proto")
+proto_filesdir = /etc/sensors/proto
+proto_files_DATA = $(proto_list)
+
 nodist_proto_SOURCES = nanopb.pb.cc                         \
                        sns_std_sensor.pb.cc                 \
                        sns_physical_sensor_test.pb.cc       \
@@ -83,6 +87,8 @@ BUILT_SOURCES = nanopb.pb.h                         \
 
 sources_libsensinghub = $(nodist_proto_SOURCES)
 
+include_HEADERS = $(BUILT_SOURCES) $(proto_list)
+
 library_includedir = $(pkgincludedir)
 
 lib_LTLIBRARIES = libsensinghubapi.la
@@ -92,5 +98,5 @@ requiredlibs_sensinghubapi = @PROTOBUF_LIBS@
 libsensinghubapi_la_CC = @CC@
 libsensinghubapi_la_SOURCES = $(sources_libsensinghub)
 libsensinghubapi_la_CFLAGS = $(AM_CFLAGS) @PROTOBUF_CFLAGS@
-libsensinghubapi_la_LDFLAGS = -shared -version-info 1:0:0 @LDFLAGS@
+libsensinghubapi_la_LDFLAGS = -shared @LDFLAGS@ -version-number @LT_VERSION_NUMBER@
 libsensinghubapi_la_LIBADD = $(requiredlibs_sensinghubapi)

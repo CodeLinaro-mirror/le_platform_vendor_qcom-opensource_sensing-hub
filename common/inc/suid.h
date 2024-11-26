@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
+#pragma once
 namespace com {
 namespace quic {
 namespace sensinghub {
