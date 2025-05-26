@@ -1,5 +1,7 @@
 include vendor/qcom/opensource/sensing-hub/build_config/sensinghub_vendor_product.mk
 
+-include $(QCPATH)/techpack/artifacts/sensors/$(TARGET_BOARD_PLATFORM)/prebuilt.mk
+
 ifneq (,$(wildcard $(QCPATH)/sensors-ship))
 include $(QCPATH)/sensors-ship/build_config/sns_vendor_product.mk
 endif
